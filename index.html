@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golpes? Hoje não! - Guia de segurança para a melhor idade</title>
+  <style>
+/* ==========================================================
+   Folha de estilo - Site "Golpes? Hoje não!"
+   Paleta: Modo Terceira Idade (Clareza e Segurança)
+   ========================================================== */
+
+/* ----- Cores do projeto ----- */
+:root {
+  --azul-medio: #2A6FDB;     /* confiança: menu, títulos */
+  --verde-seguro: #15883E;   /* confirmação: dicas e avançar */
+  --amarelo-ambar: #D97706;  /* alerta: avisos de cuidado */
+  --fundo-principal: #F8F9FA;
+  --branco-puro: #FFFFFF;
+  --grafite-escuro: #0F172A; /* texto principal */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo-principal);
+  color: var(--grafite-escuro);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* ----- Cabeçalho ----- */
+.cabecalho {
+  background: var(--azul-medio);
+  color: var(--branco-puro);
+  padding: 20px;
+  text-align: center;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cabecalho p {
+  margin: 6px 0 0;
+  font-size: 1.1rem;
+}
+
+/* ----- Menu ----- */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 16px;
+  background: var(--branco-puro);
+  border-bottom: 3px solid var(--azul-medio);
+}
+
+.botao-menu,
+.botao {
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 14px 22px;
+  min-height: 52px;
+  border: 3px solid var(--azul-medio);
+  background: var(--branco-puro);
+  color: var(--azul-medio);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.botao-menu.ativo {
+  background: var(--azul-medio);
+  color: var(--branco-puro);
+}
+
+.botao-verde {
+  background: var(--verde-seguro);
+  border-color: var(--verde-seguro);
+  color: var(--branco-puro);
+}
+
+button:focus-visible {
+  outline: 4px solid var(--amarelo-ambar);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ----- Conteúdo e abas ----- */
+.conteudo {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.aba {
+  display: none;
+}
+
+.aba.visivel {
+  display: block;
+}
+
+h2 {
+  color: var(--azul-medio);
+  font-size: 1.8rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+/* ----- Cartões e blocos de destaque ----- */
+.cartao {
+  background: var(--branco-puro);
+  border: 2px solid #cfd6e0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.aviso {
+  border-left: 10px solid var(--amarelo-ambar);
+  background: #FFF7E8;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+
+.dica {
+  border-left: 10px solid var(--verde-seguro);
+  background: #EAF7EE;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+
+.exemplo {
+  background: var(--fundo-principal);
+  border: 2px dashed var(--azul-medio);
+  border-radius: 8px;
+  padding: 14px;
+  font-style: italic;
+}
+
+/* ----- Quadrinho (todos os quadros na mesma página) ----- */
+.quadro {
+  background: var(--branco-puro);
+  border: 5px solid var(--grafite-escuro);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.legenda {
+  background: var(--azul-medio);
+  color: var(--branco-puro);
+  padding: 8px 12px;
+  font-weight: bold;
+}
+
+.balao {
+  position: relative;
+  background: var(--fundo-principal);
+  border: 3px solid var(--grafite-escuro);
+  border-radius: 22px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+
+.balao::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50px;
+  border: 10px solid transparent;
+  border-top-color: var(--grafite-escuro);
+}
+
+.chamada-jogo {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ----- Jogo ----- */
+.placar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  background: var(--branco-puro);
+  border: 3px solid var(--azul-medio);
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.placar-acertos {
+  color: var(--verde-seguro);
+}
+
+.placar-erros {
+  color: #9A4A00;
+}
+
+.situacao {
+  font-weight: bold;
+  color: var(--azul-medio);
+  margin: 0 0 4px;
+}
+
+.opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Cada resposta é um botão grande de escolha */
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  min-height: 56px;
+  border: 3px solid var(--azul-medio);
+  border-radius: 10px;
+  background: var(--branco-puro);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.opcao input {
+  width: 26px;
+  height: 26px;
+  accent-color: var(--verde-seguro);
+  flex-shrink: 0;
+}
+
+.opcao:has(input:checked) {
+  background: #EAF1FD;
+  border-color: var(--verde-seguro);
+}
+
+.opcao:focus-within {
+  outline: 4px solid var(--amarelo-ambar);
+  outline-offset: 3px;
+}
+
+/* ----- Resultado final ----- */
+.resultado-titulo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.resultado-bom {
+  color: var(--verde-seguro);
+}
+
+.resultado-ruim {
+  color: #9A4A00;
+}
+
+.detalhe {
+  border-left: 10px solid var(--verde-seguro);
+  background: #EAF7EE;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.detalhe.errada {
+  border-left-color: var(--amarelo-ambar);
+  background: #FFF7E8;
+}
+
+.detalhe p {
+  margin: 4px 0;
+}
+
+.consequencia-golpe {
+  border: 4px solid var(--amarelo-ambar);
+  background: #FFF7E8;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.consequencia-golpe h3 {
+  margin: 0 0 6px;
+}
+
+.consequencia-golpe ul {
+  margin: 0;
+  padding-left: 26px;
+}
+
+.botoes-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ----- Rodapé ----- */
+.rodape {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* ----- Telas pequenas (celular) ----- */
+@media (max-width: 600px) {
+  body {
+    font-size: 20px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho do site -->
+  <header class="cabecalho">
+    <h1>Golpes? Hoje não!</h1>
+    <p>Aprenda a se proteger na internet, de um jeito fácil e sem complicação</p>
+  </header>
+
+  <!-- Menu de navegação -->
+  <nav class="menu" aria-label="Menu principal">
+    <button class="botao-menu ativo" data-aba="inicio">Início</button>
+    <button class="botao-menu" data-aba="golpes">Tipos de golpe</button>
+    <button class="botao-menu" data-aba="quadrinho">Quadrinho</button>
+    <button class="botao-menu" data-aba="jogo">Jogo: Identifique o golpe</button>
+  </nav>
+
+  <main class="conteudo">
+
+    <!-- ========== PÁGINA INICIAL ========== -->
+    <section id="inicio" class="aba visivel">
+      <h2>Bem-vindo(a)!</h2>
+      <div class="cartao">
+        <p>Hoje em dia, muita gente mal-intencionada tenta enganar pessoas pela internet, pelo WhatsApp e por mensagens de celular.</p>
+        <p>Neste site você vai aprender, com calma e com exemplos do dia a dia, a reconhecer os golpes mais comuns.</p>
+        <div class="dica"><strong>Regra de ouro:</strong> se a mensagem pede pressa, dinheiro ou senha, pare e desconfie.</div>
+      </div>
+      <button class="botao botao-verde" data-ir="golpes">Começar a aprender</button>
+    </section>
+
+    <!-- ========== PÁGINA ESTÁTICA: TIPOS DE GOLPE ========== -->
+    <section id="golpes" class="aba">
+      <h2>Conheça os golpes mais comuns</h2>
+
+      <div class="cartao">
+        <h3>1. Mensagem falsa para roubar seus dados</h3>
+        <p>É quando alguém finge ser o seu banco, os Correios ou uma loja e manda um link para você "confirmar seus dados". Quem clica entrega a senha para o golpista. Isso tem o nome de <em>phishing</em>, mas podemos chamar de "pescaria de dados".</p>
+        <div class="exemplo">"Seu cartão foi bloqueado! Clique aqui agora para desbloquear."</div>
+        <div class="aviso"><strong>Atenção:</strong> o banco nunca pede senha por mensagem ou ligação.</div>
+        <div class="dica"><strong>O que fazer:</strong> não clique no link. Ligue para o número que está atrás do seu cartão.</div>
+      </div>
+
+      <div class="cartao">
+        <h3>2. Notícia exagerada para atrair o clique</h3>
+        <p>São títulos chamativos feitos só para você clicar, como "Aposentados vão receber dinheiro extra, veja se você tem direito!". Quase sempre a página leva a um golpe ou a muita propaganda.</p>
+        <div class="exemplo">"Médicos odeiam este truque! Cura em 3 dias!"</div>
+        <div class="aviso"><strong>Atenção:</strong> promessas milagrosas e urgentes quase sempre são mentira.</div>
+        <div class="dica"><strong>O que fazer:</strong> procure a notícia em um site conhecido, como o de um jornal ou do governo.</div>
+      </div>
+
+      <div class="cartao">
+        <h3>3. Loja falsa com preço bom demais</h3>
+        <p>Alguns sites copiam o visual de lojas famosas e vendem produtos baratíssimos. Você paga e o produto nunca chega.</p>
+        <div class="exemplo">"Geladeira por R$ 300! Só hoje! Pague por Pix."</div>
+        <div class="aviso"><strong>Atenção:</strong> preço muito abaixo do normal e pagamento só por Pix são sinais de alerta.</div>
+        <div class="dica"><strong>O que fazer:</strong> veja se o endereço do site está certinho, se tem cadeado ao lado e pesquise a opinião de outros clientes.</div>
+      </div>
+
+      <button class="botao botao-verde" data-ir="quadrinho">Ver o quadrinho</button>
+    </section>
+
+    <!-- ========== QUADRINHO INTERATIVO ========== -->
+    <section id="quadrinho" class="aba">
+      <h2>Quadrinho: A história da Dona Rosa</h2>
+
+      <div class="quadro">
+        <div class="legenda">Quadro 1 - Uma manhã comum</div>
+        <div class="balao">Dona Rosa: Que estranho, chegou uma mensagem dizendo que meu cartão foi bloqueado!</div>
+      </div>
+
+      <div class="quadro">
+        <div class="legenda">Quadro 2 - O susto</div>
+        <div class="balao">A mensagem diz: "Clique agora no link ou perderá tudo!" Dona Rosa fica nervosa.</div>
+      </div>
+
+      <div class="quadro">
+        <div class="legenda">Quadro 3 - A neta chega</div>
+        <div class="balao">Neta: Vovó, espere! Golpistas usam pressa para assustar. Vamos ver no site Golpes? Hoje não!</div>
+      </div>
+
+      <div class="quadro">
+        <div class="legenda">Quadro 4 - Aprendendo</div>
+        <div class="balao">No site, elas leem que o banco nunca pede senha por mensagem. Dona Rosa entende o truque.</div>
+      </div>
+
+      <div class="quadro">
+        <div class="legenda">Quadro 5 - A atitude certa</div>
+        <div class="balao">Dona Rosa não clica no link. Ela liga para o número que está atrás do cartão. Estava tudo certo com a conta!</div>
+      </div>
+
+      <div class="quadro">
+        <div class="legenda">Quadro 6 - Final feliz</div>
+        <div class="balao">Dona Rosa: Agora eu sei me proteger e vou ensinar as minhas amigas!</div>
+      </div>
+
+      <div class="chamada-jogo">
+        <button class="botao botao-verde" data-ir="jogo">Agora é a sua vez: ir para o jogo</button>
+      </div>
+    </section>
+
+    <!-- ========== JOGO ========== -->
+    <section id="jogo" class="aba">
+      <h2>Jogo: Identifique o golpe</h2>
+      <p>Escolha uma resposta em cada situação. Quando você responder todas, o resultado aparece aqui na tela.</p>
+
+      <!-- Placar -->
+      <div class="placar" aria-live="polite">
+        <span>Respondidas: <strong id="placar-respondidas">0</strong> de <strong id="placar-total">5</strong></span>
+        <span class="placar-acertos">Acertos: <strong id="placar-acertos">-</strong></span>
+        <span class="placar-erros">Erros: <strong id="placar-erros">-</strong></span>
+      </div>
+
+      <!-- As situações são criadas pelo scripts.js -->
+      <div id="jogo-perguntas"></div>
+
+      <!-- Resultado final (aparece depois da última resposta) -->
+      <div class="cartao" id="jogo-resultado" hidden>
+        <p class="resultado-titulo" id="resultado-titulo"></p>
+        <p id="resultado-frase"></p>
+        <div id="resultado-detalhes"></div>
+        <div id="resultado-consequencias"></div>
+        <div class="botoes-resultado">
+          <button class="botao botao-verde" id="botao-refazer">Refazer o jogo</button>
+          <button class="botao" id="botao-rever" data-ir="golpes" hidden>Rever os golpes antes</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">Trabalho acadêmico - Projeto de segurança digital para idosos</footer>
+
+  <script>
+/* ==========================================================
+   Scripts do site "Golpes? Hoje não!"
+   Partes: navegação entre as abas e jogo
+   ========================================================== */
+
+/* ---------- 1. NAVEGAÇÃO ENTRE AS ABAS ---------- */
+
+var botoesMenu = document.querySelectorAll(".botao-menu");
+var abas = document.querySelectorAll(".aba");
+
+// Mostra a aba escolhida e esconde as outras
+function irParaAba(nomeDaAba) {
+  for (var i = 0; i < abas.length; i++) {
+    abas[i].classList.remove("visivel");
+  }
+
+  for (var j = 0; j < botoesMenu.length; j++) {
+    botoesMenu[j].classList.remove("ativo");
+    if (botoesMenu[j].getAttribute("data-aba") === nomeDaAba) {
+      botoesMenu[j].classList.add("ativo");
+    }
+  }
+
+  document.getElementById(nomeDaAba).classList.add("visivel");
+  window.scrollTo(0, 0);
+}
+
+// Cliques nos botões do menu
+for (var k = 0; k < botoesMenu.length; k++) {
+  botoesMenu[k].addEventListener("click", function () {
+    irParaAba(this.getAttribute("data-aba"));
+  });
+}
+
+// Cliques nos botões de dentro das páginas (ex.: "Começar a aprender")
+var botoesDeAtalho = document.querySelectorAll("[data-ir]");
+for (var m = 0; m < botoesDeAtalho.length; m++) {
+  botoesDeAtalho[m].addEventListener("click", function () {
+    irParaAba(this.getAttribute("data-ir"));
+  });
+}
+
+
+/* ---------- 2. JOGO "IDENTIFIQUE O GOLPE" ---------- */
+
+var perguntas = [
+  {
+    texto: "Você recebe um SMS: 'Seu banco bloqueou sua conta. Clique no link para liberar agora!'",
+    opcoes: ["Clicar no link rapidinho", "Ignorar e ligar para o número do cartão"],
+    correta: 1,
+    explicacao: "O banco não pede nada por link. Sempre ligue para o número oficial.",
+    consequencia: "Você entregaria sua senha ao golpista, que poderia esvaziar sua conta e fazer compras no seu cartão."
+  },
+  {
+    texto: "Um site vende uma televisão nova por R$ 200, só hoje, pagando por Pix.",
+    opcoes: ["Comprar logo, é uma oportunidade", "Desconfiar, o preço está bom demais"],
+    correta: 1,
+    explicacao: "Preço muito abaixo do normal é sinal de loja falsa.",
+    consequencia: "Você pagaria e a televisão nunca chegaria. O dinheiro do Pix dificilmente volta."
+  },
+  {
+    texto: "Um vídeo diz: 'Aposentados vão ganhar R$ 3.000! Clique para ver se você tem direito'.",
+    opcoes: ["Procurar a notícia em um site conhecido", "Clicar e preencher meus dados"],
+    correta: 0,
+    explicacao: "Notícias chamativas podem ser armadilha. Confirme em fontes confiáveis.",
+    consequencia: "Seus dados pessoais seriam roubados e usados para pedir empréstimos em seu nome. Também pode entrar vírus no celular."
+  },
+  {
+    texto: "Alguém no WhatsApp, com a foto do seu filho, pede dinheiro dizendo que mudou de número.",
+    opcoes: ["Fazer o Pix para ajudar", "Ligar para o meu filho no número antigo"],
+    correta: 1,
+    explicacao: "Golpistas copiam fotos. Sempre confirme por ligação antes de enviar dinheiro.",
+    consequencia: "Você mandaria dinheiro direto para o golpista, achando que estava ajudando a sua família."
+  },
+  {
+    texto: "Antes de pagar em uma loja online, você percebe que o endereço do site tem erros de escrita.",
+    opcoes: ["Não comprar nesse site", "Comprar mesmo assim"],
+    correta: 0,
+    explicacao: "Endereços com erros de escrita costumam ser de sites falsos.",
+    consequencia: "Os números do seu cartão ficariam nas mãos de golpistas, que podem usá-los para compras que você não fez."
+  }
+];
+
+// O que pode acontecer com quem cai em cada tipo de golpe
+var consequenciasDosGolpes = [
+  {
+    titulo: "Mensagem falsa (phishing)",
+    itens: [
+      "Perder o dinheiro da conta bancária",
+      "Ter o cartão usado em compras que você não fez",
+      "Ter a senha e os dados pessoais roubados"
+    ]
+  },
+  {
+    titulo: "Notícia falsa para atrair o clique",
+    itens: [
+      "Pegar vírus no celular ou no computador",
+      "Ter documentos usados para pedir empréstimos em seu nome",
+      "Ser cobrado por serviços que você nunca pediu"
+    ]
+  },
+  {
+    titulo: "Loja falsa e pedidos de dinheiro",
+    itens: [
+      "Pagar e nunca receber o produto",
+      "Perder dinheiro enviado por Pix, que dificilmente volta",
+      "Deixar os dados do cartão nas mãos de golpistas"
+    ]
+  }
+];
+
+var acertosMinimos = 3; // abaixo disso, a pessoa precisa refazer o jogo
+var jogoTerminou = false;
+
+// Cria todas as situações na mesma página
+function montarPerguntas() {
+  var area = document.getElementById("jogo-perguntas");
+  area.innerHTML = "";
+  jogoTerminou = false;
+
+  for (var i = 0; i < perguntas.length; i++) {
+    var cartao = document.createElement("div");
+    cartao.className = "cartao";
+
+    var titulo = document.createElement("p");
+    titulo.className = "situacao";
+    titulo.textContent = "Situação " + (i + 1) + " de " + perguntas.length;
+    cartao.appendChild(titulo);
+
+    var texto = document.createElement("p");
+    texto.textContent = perguntas[i].texto;
+    cartao.appendChild(texto);
+
+    var areaDasOpcoes = document.createElement("div");
+    areaDasOpcoes.className = "opcoes";
+
+    for (var j = 0; j < perguntas[i].opcoes.length; j++) {
+      var rotulo = document.createElement("label");
+      rotulo.className = "opcao";
+
+      var botaoEscolha = document.createElement("input");
+      botaoEscolha.type = "radio";
+      botaoEscolha.name = "pergunta-" + i;
+      botaoEscolha.value = j;
+      botaoEscolha.addEventListener("change", conferirRespostas);
+
+      var textoOpcao = document.createElement("span");
+      textoOpcao.textContent = perguntas[i].opcoes[j];
+
+      rotulo.appendChild(botaoEscolha);
+      rotulo.appendChild(textoOpcao);
+      areaDasOpcoes.appendChild(rotulo);
+    }
+
+    cartao.appendChild(areaDasOpcoes);
+    area.appendChild(cartao);
+  }
+
+  document.getElementById("jogo-resultado").hidden = true;
+  document.getElementById("placar-respondidas").textContent = "0";
+  document.getElementById("placar-total").textContent = perguntas.length;
+  document.getElementById("placar-acertos").textContent = "-";
+  document.getElementById("placar-erros").textContent = "-";
+}
+
+// Devolve qual opção foi marcada na pergunta (ou -1 se ainda não respondeu)
+function respostaMarcada(numero) {
+  var marcada = document.querySelector('input[name="pergunta-' + numero + '"]:checked');
+  if (marcada === null) {
+    return -1;
+  }
+  return parseInt(marcada.value);
+}
+
+// Roda toda vez que a pessoa escolhe uma resposta
+function conferirRespostas() {
+  if (jogoTerminou) {
+    return;
+  }
+
+  var respondidas = 0;
+  for (var i = 0; i < perguntas.length; i++) {
+    if (respostaMarcada(i) !== -1) {
+      respondidas++;
+    }
+  }
+  document.getElementById("placar-respondidas").textContent = respondidas;
+
+  // Quando todas forem respondidas, mostra o resultado
+  if (respondidas === perguntas.length) {
+    mostrarResultado();
+  }
+}
+
+// Calcula a pontuação e mostra o resultado final
+function mostrarResultado() {
+  jogoTerminou = true;
+
+  var totalDeAcertos = 0;
+  var detalhes = document.getElementById("resultado-detalhes");
+  var areaConsequencias = document.getElementById("resultado-consequencias");
+  var titulo = document.getElementById("resultado-titulo");
+  var frase = document.getElementById("resultado-frase");
+  var botaoRever = document.getElementById("botao-rever");
+  var botaoRefazer = document.getElementById("botao-refazer");
+
+  detalhes.innerHTML = "";
+  areaConsequencias.innerHTML = "";
+
+  // Trava as respostas para não mudarem depois do resultado
+  var campos = document.querySelectorAll("#jogo-perguntas input");
+  for (var c = 0; c < campos.length; c++) {
+    campos[c].disabled = true;
+  }
+
+  // Confere cada situação
+  var tituloDetalhes = document.createElement("h3");
+  tituloDetalhes.textContent = "Veja como foi em cada situação";
+  detalhes.appendChild(tituloDetalhes);
+
+  for (var i = 0; i < perguntas.length; i++) {
+    var acertou = (respostaMarcada(i) === perguntas[i].correta);
+    if (acertou) {
+      totalDeAcertos++;
+    }
+
+    var bloco = document.createElement("div");
+    bloco.className = acertou ? "detalhe" : "detalhe errada";
+
+    var linhaTitulo = document.createElement("p");
+    var negrito = document.createElement("strong");
+    negrito.textContent = "Situação " + (i + 1) + ": " + (acertou ? "resposta certa" : "resposta errada");
+    linhaTitulo.appendChild(negrito);
+    bloco.appendChild(linhaTitulo);
+
+    var linhaExplicacao = document.createElement("p");
+    linhaExplicacao.textContent = perguntas[i].explicacao;
+    bloco.appendChild(linhaExplicacao);
+
+    if (!acertou) {
+      var linhaConsequencia = document.createElement("p");
+      linhaConsequencia.innerHTML = "<strong>O que poderia acontecer:</strong> " + perguntas[i].consequencia;
+      bloco.appendChild(linhaConsequencia);
+    }
+
+    detalhes.appendChild(bloco);
+  }
+
+  var totalDeErros = perguntas.length - totalDeAcertos;
+  document.getElementById("placar-acertos").textContent = totalDeAcertos;
+  document.getElementById("placar-erros").textContent = totalDeErros;
+
+  if (totalDeAcertos < acertosMinimos) {
+    // Menos de 3 acertos: precisa aprender mais e refazer
+    titulo.className = "resultado-titulo resultado-ruim";
+    titulo.textContent = "Você acertou " + totalDeAcertos + " de " + perguntas.length + ". Vamos tentar de novo!";
+    frase.textContent = "Você precisa aprender mais para não cair nos golpes. Veja o que pode acontecer com quem cai neles, leia de novo os tipos de golpe e refaça o jogo.";
+
+    var tituloRiscos = document.createElement("h3");
+    tituloRiscos.textContent = "O que pode acontecer com quem cai nos golpes";
+    areaConsequencias.appendChild(tituloRiscos);
+
+    for (var g = 0; g < consequenciasDosGolpes.length; g++) {
+      var golpe = consequenciasDosGolpes[g];
+      var caixa = document.createElement("div");
+      caixa.className = "consequencia-golpe";
+
+      var tituloGolpe = document.createElement("h3");
+      tituloGolpe.textContent = golpe.titulo;
+      caixa.appendChild(tituloGolpe);
+
+      var lista = document.createElement("ul");
+      for (var k = 0; k < golpe.itens.length; k++) {
+        var itemLista = document.createElement("li");
+        itemLista.textContent = golpe.itens[k];
+        lista.appendChild(itemLista);
+      }
+      caixa.appendChild(lista);
+      areaConsequencias.appendChild(caixa);
+    }
+
+    botaoRefazer.textContent = "Refazer o jogo";
+    botaoRever.hidden = false;
+  } else {
+    // 3 acertos ou mais: aprovado
+    titulo.className = "resultado-titulo resultado-bom";
+    titulo.textContent = "Parabéns! Você acertou " + totalDeAcertos + " de " + perguntas.length + "!";
+    frase.textContent = "Você já sabe reconhecer os golpes mais comuns. Conte o que aprendeu para seus amigos e familiares.";
+    botaoRefazer.textContent = "Jogar de novo";
+    botaoRever.hidden = true;
+  }
+
+  var areaResultado = document.getElementById("jogo-resultado");
+  areaResultado.hidden = false;
+  areaResultado.scrollIntoView({ behavior: "smooth" });
+}
+
+// Limpa as respostas e recomeça o jogo
+function reiniciarJogo() {
+  montarPerguntas();
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("botao-refazer").addEventListener("click", reiniciarJogo);
+montarPerguntas();
+  </script>
+</body>
+</html>
